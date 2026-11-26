@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Download | Candid Circle Pro</title>
+<meta name="description" content="Download a free book sample or the free Promize coloring book from Candid Circle Pro.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Candid Circle Pro LLC">
+<meta property="og:title" content="Your Download | Candid Circle Pro">
+<meta property="og:description" content="Download a free book sample or the free Promize coloring book from Candid Circle Pro.">
+<meta property="og:url" content="https://candidcirclepro.com/downloads/download.html">
+<meta property="og:image" content="https://candidcirclepro.com/assets/lion.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/lion.png">
+<link rel="stylesheet" href="../styles.css">
+
+</head>
+<body>
+<header class="site">
+<div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/lion.png" alt="Candid Circle Pro LLC golden lion emblem on deep blue" width="44" height="44"><span>Candid Circle Pro LLC<small>Michael Patterson @ Candid Circle Pro</small></span></a>
+<nav class="main" aria-label="Main navigation">
+<a href="../index.html">Home</a>
+<a href="../books.html">Books</a>
+<a href="../services.html">Services</a>
+<a href="../about.html">About</a>
+<a href="../contact.html">Contact</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section>
+<div class="wrap">
+<p class="kicker">Candid Circle Pro · Books</p>
+<h1 class="page">Your download</h1>
+<p id="status">Preparing your file…</p>
+<p><button class="btn dark" id="again" type="button" style="display:none">Download again</button></p>
+<p><a href="../books.html">← Back to all the books</a></p>
+</div>
+</section>
+</main>
+<script>
+(function () {
+  var status = document.getElementById('status');
+  var again = document.getElementById('again');
+  var params = new URLSearchParams(window.location.search);
+  var f = params.get('f') || '';
+  if (!/^[a-z0-9][a-z0-9.-]*\.(epub|pdf)$/.test(f)) {
+    status.textContent = 'That download link is not valid. Please pick a book from the Books page.';
+    return;
+  }
+  var mime = f.slice(-4) === '.pdf' ? 'application/pdf' : 'application/epub+zip';
+  var blob = null;
+  function save() {
+    if (!blob) return;
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = f;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  fetch('data/' + f + '.b64')
+    .then(function (r) { if (!r.ok) throw new Error('missing'); return r.text(); })
+    .then(function (txt) {
+      var bin = atob(txt.replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      blob = new Blob([bytes], { type: mime });
+      status.textContent = 'Your download of ' + f + ' should begin now. Enjoy — and thank you for reading Candid Circle Pro.';
+      again.style.display = 'inline-block';
+      save();
+    })
+    .catch(function () {
+      status.textContent = 'Sorry — that file could not be loaded. Please go back and try the link again.';
+    });
+  again.addEventListener('click', save);
+})();
+</script>
+<footer class="site">
+<div class="wrap">
+<div class="cols">
+<div>
+<h4>Candid Circle Pro LLC</h4>
+<p>Michael Patterson @ Candid Circle Pro<br>Orlando, Florida</p>
+<p>Publishing house and property services company — one company, two crafts, based on Orlando's west side.</p>
+</div>
+<div>
+<h4>Contact</h4>
+<p>Books &amp; general: <a href="tel:+14075564658">(407) 556-4658</a><br>
+Services: <a href="tel:+14079845793">(407) 984-5793</a><br>
+Email: <a href="mailto:michaelscreationz1@gmail.com">michaelscreationz1@gmail.com</a><br>
+4130 S Rio Grande Ave #2303, Orlando, FL 32839</p>
+</div>
+<div>
+<h4>Books</h4>
+<p><a href="../books.html">All sixteen books</a><br>
+<a href="../books/i-choose-me.html">I Choose Me!</a><br>
+<a href="../books/loyalty-tested.html">Loyalty Tested</a><br>
+<a href="../books/the-forgotten.html">The Forgotten</a><br>
+<a href="https://xinxii.com/michael-patterson-119606" rel="noopener">XinXii author page</a></p>
+</div>
+<div>
+<h4>Services — Executive Solutions</h4>
+<p><a href="../services/turnovers.html">Apartment Turnovers</a><br>
+<a href="../services/cleanouts.html">Cleanouts</a><br>
+<a href="../services/soft-wash.html">Soft Wash</a><br>
+<a href="../services/grounds.html">Grounds &amp; Lawn</a><br>
+<a href="../services/janitorial.html">Janitorial</a></p>
+</div>
+</div>
+<p class="fine">© 2026 Candid Circle Pro LLC · Michael Patterson @ Candid Circle Pro · Orlando, FL · <a href="../sitemap.xml">Sitemap</a></p>
+</div>
+</footer>
+</body>
+</html>
