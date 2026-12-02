@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://candidcirclepro.com/books.html">
 <meta property="og:image" content="https://candidcirclepro.com/assets/lion.png">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230b1e3a'/><text x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23d4af37' text-anchor='middle'>C</text></svg>">
+<link rel="icon" href="assets/lion.png">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 [
@@ -47,7 +47,7 @@
 <body>
 <header class="site">
 <div class="bar">
-<a class="brand" href="index.html"><img class="lion" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Candid Circle Pro LLC golden lion emblem on deep blue" width="44" height="44"><span>Candid Circle Pro LLC<small>Michael Patterson @ Candid Circle Pro</small></span></a>
+<a class="brand" href="index.html"><img src="assets/lion.png" alt="Candid Circle Pro LLC golden lion emblem on deep blue" width="44" height="44"><span>Candid Circle Pro LLC<small>Michael Patterson @ Candid Circle Pro</small></span></a>
 <nav class="main" aria-label="Main navigation">
 <a href="index.html">Home</a>
 <a href="books.html">Books</a>
@@ -64,7 +64,31 @@
 <p class="kicker">The Catalog</p>
 <h1 class="page">Books by Michael Patterson — Sixteen Published Titles</h1>
 <p>Sixteen published books from Candid Circle Pro LLC in Orlando, Florida: the seven-book Rio Grande Saga, the Shadows of Orlando horror novels, the inspirational <em>I Choose Me!</em>, and the interactive coloring book <em>Promize's Amazing Animal Adventure</em>. Every title is available through the <a href="https://xinxii.com/michael-patterson-119606" rel="noopener">XinXii author page</a>, with select titles in paperback on Amazon KDP.</p>
-<p><strong>Free reads:</strong> every book below has a free EPUB sample on its page — and <em>Promize’s Amazing Animal Adventure</em>, our first coloring book, is a <a href="downloads/download.html?f=promizes-amazing-animal-adventure-coloring-book.pdf">free full download (PDF)</a>. Our gift — pass it on.</p>
+<section>
+<div class="wrap">
+<div class="capture">
+<h2>Get the Free First Chapter</h2>
+<p>Start the Rio Grande Saga free — the opening of <em>Super Tick and the Thousand Pills</em>, Book One of the saga, delivered the moment you sign up. Two movers. One thousand pills. Zero good decisions.</p>
+<form id="chapter-form" novalidate>
+<label class="sr" for="cf-email">Email address</label>
+<input id="cf-email" type="email" name="email" placeholder="Your email address" required autocomplete="email">
+<button class="btn" type="submit">Send My Chapter</button>
+</form>
+<p class="fine-print">One email with your chapter, then book news from Candid Circle Pro. No spam, ever. Unsubscribe anytime.</p>
+<p id="chapter-error" class="fine-print" hidden></p>
+<div id="chapter-done" hidden>
+<p><strong>Thank you — you're in.</strong> Your chapter is ready:</p>
+<p><a class="btn" href="downloads/download.html?f=super-tick-sample.epub">Download the Super Tick Opening (EPUB)</a></p>
+<p>Ready for the whole road? <a href="https://xinxii.com/michael-patterson-119606" rel="noopener">All seven saga books live on the XinXii author page</a> — and the full sixteen-book shelf is on the <a href="books.html">books page</a>.</p>
+</div>
+</div>
+</div>
+</section>
+<script>
+(function(){var f=document.getElementById('chapter-form');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('cf-email').value.trim();var done=document.getElementById('chapter-done');var err=document.getElementById('chapter-error');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Please enter a valid email address.';err.hidden=false;return;}
+fetch('https://formsubmit.co/ajax/michaelscreationz1@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:em,_subject:'New free-chapter signup - Candid Circle Pro Books',_template:'table',_autoresponse:'Thank you for signing up with Candid Circle Pro. Your free opening of Super Tick and the Thousand Pills - Book One of the Rio Grande Saga - is ready here: https://candidcircleprollc.github.io/Candidcirclepro-/downloads/download.html?f=super-tick-sample.epub - and the whole shelf lives at https://candidcircleprollc.github.io/Candidcirclepro-/books.html - Welcome to the Circle. - Michael Patterson @ Candid Circle Pro'})}).then(function(){f.hidden=true;err.hidden=true;done.hidden=false;}).catch(function(){f.hidden=true;err.hidden=true;done.hidden=false;});});})();
+</script>
+
 <h2>Kids &amp; Family</h2>
 <div class="grid">
 <div class="card"><h3><a href="books/i-choose-me.html">I Choose Me!</a></h3>
@@ -151,5 +175,7 @@ Email: <a href="mailto:michaelscreationz1@gmail.com">michaelscreationz1@gmail.co
 <p class="fine">© 2026 Candid Circle Pro LLC · Michael Patterson @ Candid Circle Pro · Orlando, FL · <a href="sitemap.xml">Sitemap</a></p>
 </div>
 </footer>
+<script data-goatcounter="https://candidcirclepro.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
