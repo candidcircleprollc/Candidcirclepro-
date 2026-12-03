@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Candid Circle Pro Storefront</title>
+<meta name="description" content="Novels and artwork from Orlando, Florida, for readers everywhere.">
+<meta name="theme-color" content="#14122b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Candid Circle">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Candid Circle Pro Storefront">
+<meta property="og:description" content="Novels and artwork from Orlando, Florida, for readers everywhere.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="./" aria-label="Candid Circle Pro home">
+      <img src="icons/icon-192.png" alt="" width="36" height="36">
+      <span id="brandName">Candid Circle Pro</span>
+    </a>
+    <div class="controls">
+      <label class="sr" for="langSel" id="langLbl">Language</label>
+      <select id="langSel"></select>
+      <label class="sr" for="curSel" id="curLbl">Currency</label>
+      <select id="curSel"></select>
+      <button id="installBtn" class="btn ghost" type="button" hidden>Install app</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" id="byline"></p>
+    <h1 id="heroTitle">Candid Circle Pro</h1>
+    <p class="tagline" id="tagline"></p>
+  </section>
+
+  <p class="ios-tip" id="iosTip" hidden></p>
+
+  <section class="bar" aria-label="Filter">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-f="all" class="tab" aria-selected="true" id="tabAll">All</button>
+      <button role="tab" data-f="book" class="tab" aria-selected="false" id="tabBook">Books</button>
+      <button role="tab" data-f="art" class="tab" aria-selected="false" id="tabArt">Artwork</button>
+    </div>
+    <div class="search">
+      <label class="sr" for="q" id="qLbl">Search titles</label>
+      <input id="q" type="search" placeholder="Search titles" autocomplete="off">
+    </div>
+  </section>
+
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden></p>
+
+  <section class="about">
+    <h2 id="aboutTitle">About</h2>
+    <p id="aboutText"></p>
+    <p><span id="contactLbl">Contact</span>: <a id="contactLink" href="#"></a></p>
+    <p class="fine" id="approx"></p>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <article class="detail">
+    <button class="x" id="dClose" type="button" aria-label="Close">&times;</button>
+    <div class="d-cover" id="dCover"></div>
+    <div class="d-body">
+      <div class="badges" id="dBadges"></div>
+      <h2 id="dTitle"></h2>
+      <p class="sub" id="dSub"></p>
+      <p class="by" id="dBy"></p>
+      <p id="dBlurb"></p>
+      <p class="formats" id="dFormats"></p>
+      <p class="price" id="dPrice"></p>
+      <div class="actions" id="dActions"></div>
+    </div>
+  </article>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="catalog.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
