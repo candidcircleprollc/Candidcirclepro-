@@ -1,0 +1,12 @@
+# Pitch emails go out only for entries listed here. Nothing is sent to a place you have not approved.
+#
+# How to use it:
+#  1. Open the daily report and pick a place from "New places found" (note its id).
+#  2. Find the owner's email on their site (the report links the contact page).
+#  3. Add an entry below, commit, and the next daily run sends one short pitch.
+#
+# approved:
+#   - id: 3fa9c21b07          # id from the report
+#     item: the-diamond-exchange   # id of the title to pitch, from catalog.js
+#     email: reviewer@example.com
+approved: []

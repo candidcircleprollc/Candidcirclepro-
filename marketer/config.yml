@@ -1,0 +1,107 @@
+# Settings for the daily marketing agent. Edit and commit; the next daily run uses them.
+
+report_to: michaelscreationz1@gmail.com
+
+# Your live storefront address. The STORE_URL setting in GitHub overrides this.
+store_url: "https://candidcircleprollc.github.io/Candidcirclepro-/store/"
+
+# Footer on any pitch email. Keep a real postal address here if you send outreach email.
+outreach_footer: "Candid Circle Pro LLC, Orlando, Florida. Reply STOP and I will not write again."
+
+limits:
+  new_opportunities_per_day: 25     # new places the search adds to your list each day
+  regions_per_day: 4                # regions searched each day, rotating through the world
+  posts_per_channel_per_day: 1      # keeps your own channels from looking like spam
+  repost_cooldown_days: 21          # same title is not posted to the same channel again before this
+  outreach_emails_per_day: 5        # pitch emails to approved contacts only
+  fetch_delay_seconds: 2            # pause between page fetches
+
+# Search regions (DuckDuckGo codes). The agent rotates through these day by day.
+regions:
+  - us-en
+  - uk-en
+  - ca-en
+  - au-en
+  - nz-en
+  - ie-en
+  - in-en
+  - za-en
+  - ph-en
+  - sg-en
+  - es-es
+  - mx-es
+  - ar-es
+  - fr-fr
+  - ca-fr
+  - br-pt
+  - pt-pt
+  - de-de
+  - it-it
+  - jp-jp
+  - kr-kr
+  - cn-zh
+  - xa-ar
+
+# Search phrases per language. {genre} is filled from your catalog (crime thriller, horror, ...).
+queries:
+  en:
+    - "{genre} book review blog accepting review requests"
+    - "indie author book promotion submit your book"
+    - "book bloggers who review independent authors"
+    - "bookstagram book review accounts indie authors"
+    - "book podcast looking for indie author guests"
+    - "free book promotion sites for authors"
+    - "art print shops and art blogs submit your artwork"
+  es:
+    - "blog de reseñas de libros novela {genre} autores independientes"
+    - "promocionar libro autor independiente enviar libro reseña"
+    - "podcast de libros entrevistas a autores independientes"
+  fr:
+    - "blog critique de livres romans auteurs indépendants proposer un livre"
+    - "promouvoir son livre auteur indépendant service de presse"
+  pt:
+    - "blog resenha de livros autores independentes enviar livro"
+    - "divulgar livro autor independente parceria resenha"
+  de:
+    - "Buchblog Rezensionsanfragen unabhängige Autoren"
+    - "Buch bewerben Selfpublisher Rezensionsexemplar"
+  it:
+    - "blog recensioni libri autori indipendenti proporre libro"
+  jp:
+    - "本 ブログ レビュー 依頼 インディーズ作家"
+  kr:
+    - "책 리뷰 블로그 서평 의뢰 독립 작가"
+  zh:
+    - "书评 博客 投稿 小说 推荐 独立作者"
+  ar:
+    - "مدونة مراجعة كتب روايات للمؤلفين المستقلين"
+
+# Sites the search should skip (big shops, social networks, encyclopedias).
+blocked_domains:
+  - amazon.com
+  - ebay.com
+  - wikipedia.org
+  - facebook.com
+  - instagram.com
+  - twitter.com
+  - x.com
+  - tiktok.com
+  - youtube.com
+  - pinterest.com
+  - reddit.com
+  - quora.com
+  - linkedin.com
+
+# Your own channels. A channel turns on when its secret is set in GitHub (see README).
+channels:
+  bluesky: true
+  mastodon: true
+  telegram: true
+  discord: true
+
+# Optional: screenshot each public post and attach it to the report (slower run).
+screenshots: false
+
+# Optional: let Claude write fresh post wording each day (needs ANTHROPIC_API_KEY).
+use_claude: false
+claude_model: claude-sonnet-5-5
