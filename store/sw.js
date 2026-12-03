@@ -1,9 +1,9 @@
 /* Offline support. Bump VERSION whenever you change any file so phones pick up the update. */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "candid-circle-" + VERSION;
 const SHELL = [
   "./", "index.html", "styles.css", "app.js", "catalog.js", "i18n.js",
-  "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"
+  "manifest.webmanifest", "icons/icon.svg", "icons/maskable.svg"
 ];
 
 self.addEventListener("install", (e) => {

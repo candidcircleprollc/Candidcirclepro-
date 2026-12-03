@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#14122b"/>
+  <g transform="translate(256 256) scale(0.78) translate(-256 -256)">
+    <circle cx="256" cy="256" r="216" fill="none" stroke="#d43d3d" stroke-width="27"/>
+    <circle cx="256" cy="256" r="176" fill="none" stroke="#d9a441" stroke-width="9"/>
+    <text x="256" y="288" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="215" fill="#f5f3ec" letter-spacing="2">CC</text>
+  </g>
+</svg>
